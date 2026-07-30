@@ -1,0 +1,5 @@
+# Etiketleme arayuzu ortami (.venv-label) — poligonlari elle duzeltmek icin.
+# ETIKETLE.cmd bu ortami kurar ve labelme'yi acar.
+
+labelme==6.3.1
+numpy>=2.0

@@ -1,0 +1,13 @@
+# Egitim / etiket araclari ortami (.venv-train)
+# NVIDIA GPU icin CUDA 12.8 tekerlekleri gerekir; kurulum icin:
+#   pip install --index-url https://download.pytorch.org/whl/cu128 torch torchvision
+#   pip install -r requirements-egitim.txt
+# GPU yoksa yukaridaki satiri atlayin: asagidaki ultralytics CPU torch'u kurar
+# (egitim CPU'da cok yavastir, cikarim icin sorun degildir).
+# KURULUM_EGITIM.cmd bu adimlari sizin yerinize yapar.
+
+numpy>=2.0
+opencv-python==4.10.0.84
+pillow>=11
+PyYAML==6.0.3
+ultralytics==8.4.104
