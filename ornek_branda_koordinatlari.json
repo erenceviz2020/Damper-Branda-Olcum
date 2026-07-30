@@ -1,0 +1,613 @@
+{
+  "surum": 2,
+  "koordinat_sistemi": "piksel, sol-ust (0,0), x saga, y asagi",
+  "nokta_sirasi": "sol-ust, sag-ust, sag-alt, sol-alt (saat yonu)",
+  "aciklama": "tarp_polygon, sanal brandanin oturdugu dortgenin dort kosesidir. Reddedilen karelerde null'dur.",
+  "olcu_aciklamasi": "olcu bloklari YAKLASIK degerlerdir; tek kameradan birebir dogru sonuc alinamaz. Varsayilan kalibrasyonda dorse genisligi referans alinir, uzunluk olculur (bkz. README bolum 9).",
+  "kareler": [
+    {
+      "image": "cam6_20260717_103013_421.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.929397702217102,
+      "tarp_polygon": [
+        [
+          503.9211120605469,
+          280.0618591308594
+        ],
+        [
+          1662.0277099609375,
+          324.8218688964844
+        ],
+        [
+          1759.9293212890625,
+          639.7156372070312
+        ],
+        [
+          475.001220703125,
+          737.8477783203125
+        ]
+      ],
+      "area_px": 472841.2471992341,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9977015162230694,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 760.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 745.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260717_105346_219.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9503974318504333,
+      "tarp_polygon": [
+        [
+          577.0,
+          267.06683349609375
+        ],
+        [
+          1666.499267578125,
+          320.6936950683594
+        ],
+        [
+          1775.8828125,
+          628.9666748046875
+        ],
+        [
+          577.0,
+          742.5606689453125
+        ]
+      ],
+      "area_px": 450029.3380924091,
+      "area_m2": null,
+      "mask_coverage_ratio": 1.0,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 705.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 690.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260717_113359_502.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9338947534561157,
+      "tarp_polygon": [
+        [
+          887.9326782226562,
+          286.3154296875
+        ],
+        [
+          1784.534423828125,
+          343.3067626953125
+        ],
+        [
+          1878.20703125,
+          619.1016845703125
+        ],
+        [
+          935.4207763671875,
+          724.4094848632812
+        ]
+      ],
+      "area_px": 329984.80117012747,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9994140504533399,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 630.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 615.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260717_142524_307.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9549533128738403,
+      "tarp_polygon": [
+        [
+          601.9774780273438,
+          286.235595703125
+        ],
+        [
+          1686.5948486328125,
+          314.11029052734375
+        ],
+        [
+          1797.456298828125,
+          614.21630859375
+        ],
+        [
+          617.7128295898438,
+          738.0985717773438
+        ]
+      ],
+      "area_px": 428720.84855189174,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9990075417353571,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 725.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 710.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260720_092442_110.jpg",
+      "status": "rejected",
+      "reason": "no_instance_masks",
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.0,
+      "tarp_polygon": null,
+      "area_px": null,
+      "area_m2": null,
+      "mask_coverage_ratio": null,
+      "strategy": null,
+      "olcu": {
+        "hesaplandi": false,
+        "dorse_uzunluk_cm": null,
+        "dorse_genislik_cm": null,
+        "branda_uzunluk_cm": null,
+        "branda_genislik_cm": null,
+        "guven": null,
+        "kalibrasyon": null,
+        "olculen": null,
+        "sebep": "kare_kabul_edilmedi"
+      }
+    },
+    {
+      "image": "cam6_20260720_093616_128.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9490054249763489,
+      "tarp_polygon": [
+        [
+          357.082763671875,
+          307.6277160644531
+        ],
+        [
+          1570.639404296875,
+          318.4656066894531
+        ],
+        [
+          1674.295654296875,
+          648.7308959960938
+        ],
+        [
+          341.1742248535156,
+          780.9973754882812
+        ]
+      ],
+      "area_px": 514313.6452543768,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9990042581327168,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 760.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 745.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260720_094850_137.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9118120670318604,
+      "tarp_polygon": [
+        [
+          808.9615478515625,
+          292.7333679199219
+        ],
+        [
+          1762.3551025390625,
+          335.8837890625
+        ],
+        [
+          1841.1075439453125,
+          619.901611328125
+        ],
+        [
+          857.3069458007812,
+          717.5198974609375
+        ]
+      ],
+      "area_px": 345003.5984440716,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9965544542842062,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 665.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 650.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_100928_312.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9478012919425964,
+      "tarp_polygon": [
+        [
+          274.90521240234375,
+          316.3301086425781
+        ],
+        [
+          1511.2960205078125,
+          303.87640380859375
+        ],
+        [
+          1622.490966796875,
+          658.833740234375
+        ],
+        [
+          214.4925537109375,
+          780.8153076171875
+        ]
+      ],
+      "area_px": 543437.9846638832,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9973376537421067,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 760.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 745.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_103307_173.jpg",
+      "status": "rejected",
+      "reason": "hard_constraints_failed",
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9457753896713257,
+      "tarp_polygon": null,
+      "area_px": null,
+      "area_m2": null,
+      "mask_coverage_ratio": null,
+      "strategy": null,
+      "olcu": {
+        "hesaplandi": false,
+        "dorse_uzunluk_cm": null,
+        "dorse_genislik_cm": null,
+        "branda_uzunluk_cm": null,
+        "branda_genislik_cm": null,
+        "guven": null,
+        "kalibrasyon": null,
+        "olculen": null,
+        "sebep": "kare_kabul_edilmedi"
+      }
+    },
+    {
+      "image": "cam6_20260721_110618_188.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9459592700004578,
+      "tarp_polygon": [
+        [
+          888.5718994140625,
+          286.29620361328125
+        ],
+        [
+          1769.0301513671875,
+          336.0052490234375
+        ],
+        [
+          1864.5045166015625,
+          609.5032958984375
+        ],
+        [
+          936.433837890625,
+          724.8223266601562
+        ]
+      ],
+      "area_px": 324280.15085564926,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9994878600983683,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 625.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 605.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_125351_306.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9670478105545044,
+      "tarp_polygon": [
+        [
+          456.39324951171875,
+          326.9208679199219
+        ],
+        [
+          1635.0057373046875,
+          314.299072265625
+        ],
+        [
+          1758.083984375,
+          674.3242797851562
+        ],
+        [
+          448.28106689453125,
+          790.5886840820312
+        ]
+      ],
+      "area_px": 516126.9871290894,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9991715128495555,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 710.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 695.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_131357_436.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9481897354125977,
+      "tarp_polygon": [
+        [
+          508.9735107421875,
+          311.91998291015625
+        ],
+        [
+          1645.7724609375,
+          327.87835693359375
+        ],
+        [
+          1756.0635986328125,
+          645.2622680664062
+        ],
+        [
+          496.4275207519531,
+          776.1634521484375
+        ]
+      ],
+      "area_px": 471088.5837928802,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9994077622057184,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 735.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 720.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_135742_252.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9317818284034729,
+      "tarp_polygon": [
+        [
+          771.0540161132812,
+          279.2904052734375
+        ],
+        [
+          1751.1063232421875,
+          329.703369140625
+        ],
+        [
+          1855.74462890625,
+          623.0892944335938
+        ],
+        [
+          810.3126220703125,
+          728.970703125
+        ]
+      ],
+      "area_px": 378262.6792797446,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9994256329497928,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 660.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 645.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    },
+    {
+      "image": "cam6_20260721_143253_257.jpg",
+      "status": "accepted",
+      "reason": null,
+      "image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "confidence": 0.9650623798370361,
+      "tarp_polygon": [
+        [
+          380.5507507324219,
+          265.6407775878906
+        ],
+        [
+          1609.93115234375,
+          283.9318542480469
+        ],
+        [
+          1733.5760498046875,
+          629.6743774414062
+        ],
+        [
+          337.9104919433594,
+          748.9404296875
+        ]
+      ],
+      "area_px": 546113.3134743674,
+      "area_m2": null,
+      "mask_coverage_ratio": 0.9944702812538996,
+      "strategy": "wall_fit_quadrilateral",
+      "olcu": {
+        "hesaplandi": true,
+        "dorse_uzunluk_cm": 750.0,
+        "dorse_genislik_cm": 250.0,
+        "branda_uzunluk_cm": 735.0,
+        "branda_genislik_cm": 234.0,
+        "guven": "yuksek",
+        "kalibrasyon": "bed_width",
+        "olculen": {
+          "uzunluk": true,
+          "genislik": false
+        },
+        "sebep": null
+      }
+    }
+  ]
+}
