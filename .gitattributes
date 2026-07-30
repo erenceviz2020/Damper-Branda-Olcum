@@ -1,0 +1,14 @@
+# Mac betikleri DAIMA LF satir sonuyla saklanir ve teslim edilir.
+# CRLF olursa macOS "bad interpreter" / "$'\r': command not found" hatasi verir
+# ve cift tiklama calismaz.
+*.command  text eol=lf
+*.sh       text eol=lf
+
+# Windows betikleri CRLF kalsin.
+*.cmd      text eol=crlf
+
+# Ikili dosyalara satir sonu donusumu UYGULANMASIN (model, gorseller bozulur).
+*.pt   binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary

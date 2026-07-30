@@ -1,0 +1,31 @@
+# Sanal ortamlar (her makinede yeniden kurulur — BASLAT_*.command/.cmd yapar)
+.venv/
+.venv-train/
+.venv-label/
+
+# Calisma ciktilari
+outputs/
+reports/
+failed/
+runs/
+
+# Egitim verisi ve etiket calisma klasorleri (repoya girmez)
+veri/
+veri_test/
+negatif_aday/
+etiketleme_yeni/
+etiketleme_v6/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Isletim sistemi
+.DS_Store
+Thumbs.db
+._*
+
+# Editor
+.vscode/
+.idea/
