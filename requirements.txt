@@ -1,0 +1,7 @@
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==12.1.1
+PyYAML==6.0.3
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+torchvision==0.17.2; sys_platform == "darwin" and platform_machine == "x86_64"
+ultralytics==8.4.91
