@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Damper Branda Simülasyonu</title>
+  <link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <h1>Damper Branda Simülasyonu</h1>
+        <p>Branda uygulanacak damper yüzeyini tespit eder ve perspektife uygun sanal brandayı uygular.</p>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="control-card">
+        <form id="upload-form">
+          <label id="drop-zone" class="drop-zone" for="image-input">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Görsel seç veya buraya sürükle</strong>
+            <small id="upload-limits">JPG veya PNG · Yükleme sınırı alınıyor…</small>
+            <span class="file-name" id="file-name">Henüz dosya seçilmedi</span>
+            <span class="hint">Görsel seçilir seçilmez örtü otomatik uygulanır.</span>
+          </label>
+          <input id="image-input" name="image" type="file" accept="image/jpeg,image/png">
+          <button id="submit-button" type="submit" disabled>
+            <span class="button-label">Yeniden Uygula</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </aside>
+
+      <section class="result-card">
+        <div class="result-heading">
+          <span id="status-badge" class="status-badge idle" aria-live="polite">Görsel bekleniyor</span>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-symbol">▱</div>
+          <strong>İşlenmiş sonuç burada görünür</strong>
+          <span>Başlamak için soldan bir kamera karesi yükleyin.</span>
+        </div>
+
+        <div id="comparison" class="comparison hidden">
+          <figure>
+            <figcaption>Orijinal Görüntü</figcaption>
+            <div class="image-frame"><img id="before-image" alt="Yüklenen orijinal görüntü"></div>
+          </figure>
+          <!-- Model algılama arka planda çalışmaya devam eder; yalnızca arayüzde gizlidir. -->
+          <figure id="detection-figure" class="hidden" aria-hidden="true">
+            <figcaption>Model algılama</figcaption>
+            <div class="image-frame"><img id="detection-image" alt="Damper algılama maskesi"></div>
+          </figure>
+          <figure>
+            <figcaption id="after-caption">Sanal Branda</figcaption>
+            <div class="image-frame">
+              <img id="after-image" alt="Sanal branda uygulanmış görüntü">
+              <div id="after-placeholder" class="frame-placeholder">
+                <span class="placeholder-symbol" aria-hidden="true">▱</span>
+                <span>Simülasyonu başlattığınızda sonuç burada görünecek</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div id="message" class="message hidden" role="status"></div>
+        <div id="fallback-note" class="message notice hidden" role="status">
+          Model çıktısı eksik kaldığında yalnız doğrulanmış güvenli alan düzeltmesi uygulanır.
+        </div>
+        <div id="dimensions" class="dimensions hidden">
+          <div class="dimensions-grid">
+            <div><span>Dorse uzunluğu</span><strong id="dim-bed-length">—</strong></div>
+            <div><span>Dorse genişliği</span><strong id="dim-bed-width">—</strong></div>
+            <div><span>Branda uzunluğu</span><strong id="dim-tarp-length">—</strong></div>
+            <div><span>Branda genişliği</span><strong id="dim-tarp-width">—</strong></div>
+          </div>
+          <p class="dimensions-note" id="dimensions-note"></p>
+        </div>
+        <div id="metrics" class="metrics hidden">
+          <div><span>Model güveni</span><strong id="metric-confidence">—</strong></div>
+          <div><span>Branda örtme oranı</span><strong id="metric-coverage">—</strong></div>
+          <div><span>IoU</span><strong id="metric-iou">—</strong></div>
+          <div><span>Merkez sapması</span><strong id="metric-center">—</strong></div>
+          <div><span>Branda alanı</span><strong id="metric-area">—</strong></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/web/app.js" defer></script>
+</body>
+</html>
