@@ -1,0 +1,432 @@
+paths:
+  outputs: outputs
+  reports: reports
+  failed: failed
+  weights: weights
+
+segmentation:
+  backend: yolov8-seg
+  model_path: weights/dumper_seg_cam6_v6.pt
+  conf_threshold: 0.20
+  nms_iou_threshold: 0.50
+  # The bundled checkpoint was trained at 640 with multi_scale disabled.
+  # v5 checkpoint was trained at 960; run the primary pass checkpoint-native.
+  imgsz: 960
+  device: auto
+  class_ids: [0]
+  mask_threshold: 0.50
+  max_detections: 8
+  retina_masks: true
+  agnostic_nms: false
+  verbose: false
+  postprocess:
+    open_kernel: 3
+    close_kernel: 7
+    kernel_shape: ellipse
+    morphology_iterations: 1
+    fill_holes: true
+    keep_largest_component: true
+    min_component_area_pixels: 500
+    resize_interpolation: linear
+  filters:
+    min_confidence: 0.20
+    min_area_pixels: 500
+    min_mask_area_ratio: 0.015
+    max_mask_area_ratio: 0.60
+    min_bbox_area_ratio: 0.020
+    min_rectangularity: 0.55
+    min_solidity: 0.70
+    max_border_touch_ratio: 0.05
+    border_margin_pixels: 5
+    # Full-bed visibility gate: the candidate's bounding box must stay at
+    # least this many pixels away from every image border. Trucks that are
+    # still entering/leaving the frame (clipped beds) are rejected outright.
+    # 12 px olculerek secildi (2026-07-28, 810 kare): GERCEKTEN kirpik kasalar
+    # 0-7 px'e oturuyor (maske kare kenarina dayaniyor, border_touch > 0), tam
+    # gorunur ama saga/sola kaymis park etmis kasalar 13-39 px'te. Arada temiz
+    # bir bosluk var ve 12 px, 960 px cikarimdaki ~7 px maske kuantizasyon
+    # belirsizliginin ustunden geciyor. Onceki 40 px degeri (2026-07-24 olcumu)
+    # bu park tarzini gormemisti ve 55 TAM GORUNUR kareyi haksiz reddediyordu:
+    # kabul %79.1 -> %85.9, 696/696 wall_fit dortgen, yedege dusen yok,
+    # kaplama min 0.9805 / medyan 0.9984, yanlis konumlu branda yok.
+    min_bbox_edge_margin_px: 12
+    min_aspect_ratio: 1.00
+    max_aspect_ratio: 8.50
+    expected_center: [0.52, 0.46]
+    # Normal candidates stay inside this conservative camera-center envelope.
+    # More heavily clipped real beds use the two-scale edge recovery below;
+    # the global center gate is intentionally not loosened.
+    max_center_distance: 0.42
+    # Cam6 safety gate: only reject when weak evidence and an implausibly
+    # distant location occur together. High-confidence edge views stay valid.
+    low_confidence_center_threshold: 0.60
+    low_confidence_max_center_distance: 0.25
+    roi_polygon:
+      - [0.02, 0.10]
+      - [0.99, 0.10]
+      - [0.99, 0.88]
+      - [0.02, 0.88]
+    min_roi_overlap: 0.55
+    exclude_regions:
+      - name: timestamp
+        box: [0.000, 0.000, 0.340, 0.125]
+      - name: watermark
+        box: [0.635, 0.835, 1.000, 1.000]
+    max_excluded_overlap: 0.05
+  edge_partial_recovery:
+    # Disabled by product decision (2026-07): partially visible beds are
+    # NEVER accepted anymore. Only frames where the whole damper is inside
+    # the frame (weighbridge alignment) receive a virtual tarp.
+    enabled: false
+    consensus_imgsz: 960
+    allowed_sides: [left, right]
+    edge_margin_px: 5
+    edge_margin_ratio: 0.005
+    min_confidence: 0.42
+    min_score: 0.55
+    min_consensus_confidence: 0.58
+    min_consensus_score: 0.60
+    min_mask_area_ratio: 0.0045
+    max_mask_area_ratio: 0.20
+    min_bbox_area_ratio: 0.010
+    max_bbox_area_ratio: 0.25
+    max_center_distance: 0.47
+    min_center_y: 0.30
+    max_center_y: 0.65
+    min_rectangularity: 0.50
+    min_solidity: 0.84
+    min_roi_overlap: 0.70
+    max_excluded_overlap: 0.05
+    min_aspect_ratio: 1.00
+    max_aspect_ratio: 3.50
+    min_bbox_iou: 0.80
+    min_mask_iou: 0.70
+    min_scale_area_ratio: 0.75
+    max_scale_area_ratio: 1.45
+    max_union_inflation: 1.15
+    # Small visible fragments need less geometric padding than full beds.
+    quad_expand_scale: 1.00
+    quad_padding_px: 4.0
+    # The small target may miss the normal minimum overlay-area check. A
+    # best-effort quad is allowed only after the two-scale edge gate, then the
+    # final pixels must satisfy both spill limits below.
+    allow_geometry_fallback: true
+    max_visible_outside_ratio: 0.45
+    max_visible_area_to_mask_ratio: 1.85
+  scoring:
+    weights:
+      confidence: 0.40
+      area: 0.15
+      rectangularity: 0.15
+      solidity: 0.10
+      roi: 0.05
+      center: 0.07
+      border: 0.03
+      excluded: 0.03
+      aspect: 0.02
+    target_area_ratio: 0.20
+    area_sigma: 0.12
+    center_x: 0.52
+    center_y: 0.46
+    center_distance_scale: 0.42
+    target_aspect_ratio: 2.40
+    aspect_ratio_scale: 1.50
+
+mask_completion:
+  enabled: true
+  seed_imgsz: 960
+  proposal_imgsz: 640
+  # If the conservative 960 pass fails while 640 returns only a partial bed,
+  # try one lower, checkpoint-friendly scale. Select it only when it is both
+  # materially larger and better-scoring than the 640 proposal.
+  recovery_imgsz: 576
+  scale_recovery_area_ratio_threshold: 1.20
+  # At the recovery scale, one horizontal-flip pass protects against unstable
+  # one-sided masks. It may win only with >=10% extra area and at most a 0.02
+  # score loss (or with both a better score and no area loss).
+  recovery_hflip_enabled: true
+  recovery_hflip_area_ratio_threshold: 1.10
+  recovery_hflip_max_score_drop: 0.02
+  # If no end completion is needed, reject a visibly inflated 960 seed only
+  # when the native 640 proposal also has the better model-selection score.
+  # This prevents the high-resolution pass from pulling the truck's side panel
+  # into the tarp while preserving conservative 960 masks in every other case.
+  no_extension_seed_area_ratio_threshold: 1.05
+  # Symmetric under-coverage guard: a materially larger, better-scoring native
+  # 640 mask wins when the 960 seed lost a wall/end. This is deliberately high
+  # enough to isolate the audited Cam6 failures.
+  proposal_recovery_area_ratio_threshold: 1.20
+  axis_percentile: 0.05
+  max_end_extension_ratio: 0.30
+  side_margin_ratio: 0.015
+  proposal_end_percentile: 0.50
+  min_significant_extension_ratio: 0.04
+  min_seed_recall_by_proposal: 0.85
+  max_clipped_proposal_to_seed_ratio: 1.45
+  edge_fit_inner_margin_ratio: 0.02
+  edge_fit_bin_count: 42
+  edge_fit_percentile: 1.0
+  edge_fit_min_points_per_bin: 30
+  robust_fit_iterations: 4
+  robust_fit_sigma: 2.5
+  robust_fit_min_scale_px: 1.0
+  close_kernel_ratio: 0.02
+  close_kernel_min_px: 7
+  close_kernel_max_px: 15
+
+geometry:
+  min_contour_area_px: 500
+  min_polygon_area_px: 400
+  attempts:
+    - strategy: hull_approx
+      epsilon_ratio: 0.005
+      erode_px: 0
+      dilate_px: 0
+      scale: 1.000
+    - strategy: hull_approx
+      epsilon_ratio: 0.010
+      erode_px: 0
+      dilate_px: 0
+      scale: 0.995
+    - strategy: contour_approx
+      epsilon_ratio: 0.010
+      erode_px: 0
+      dilate_px: 0
+      scale: 1.000
+    - strategy: hull_approx
+      epsilon_ratio: 0.015
+      erode_px: 1
+      dilate_px: 0
+      scale: 0.990
+    - strategy: contour_approx
+      epsilon_ratio: 0.020
+      erode_px: 1
+      dilate_px: 0
+      scale: 0.995
+    - strategy: extreme_points
+      epsilon_ratio: 0.010
+      erode_px: 0
+      dilate_px: 0
+      scale: 0.990
+    - strategy: min_area_rect
+      epsilon_ratio: 0.010
+      erode_px: 1
+      dilate_px: 0
+      scale: 0.975
+    - strategy: hull_approx
+      epsilon_ratio: 0.015
+      erode_px: 3
+      dilate_px: 0
+      scale: 0.995
+    - strategy: hull_approx
+      epsilon_ratio: 0.005
+      erode_px: 3
+      dilate_px: 0
+      scale: 0.990
+
+validation:
+  min_iou: 0.90
+  max_outside_ratio: 0.02
+  max_center_offset: 0.08
+  center_offset_normalization: mask_diagonal
+  min_overlay_area_ratio: 0.010
+  max_overlay_area_ratio: 0.60
+  reject_on_failure: true
+  # Fail closed: if no validated millimetric quad exists, reject the frame
+  # instead of rendering a best-effort polygon.
+  allow_clipped_fallback_on_failure: false
+
+measurement:
+  # Branda dörtgeninin alanını raporlar. area_px her zaman hesaplanır;
+  # m² için pixels_per_meter kalibrasyonu gerekir: görüntüde gerçek uzunluğu
+  # bilinen bir referans seçin (örn. kantar platformu) ve
+  # pixels_per_meter = (görüntüdeki uzunluk px) / (gerçek uzunluk m) girin.
+  # Örnek: platform görüntüde 1650 px, gerçekte 18 m ise 1650/18 = 91.7
+  enabled: true
+  pixels_per_meter: null
+
+  # --- En/boy ölçümü (v6.2) -------------------------------------------------
+  # Dorse ve brandanın uzunluk/genişlik değerlerini santimetre olarak
+  # raporlar. YAKLAŞIK bir ölçümdür: tek kameradan, tek görüntüden birebir
+  # doğru sonuç alınamaz — bkz. README bölüm 9.
+  dimensions:
+    enabled: true
+
+    # calibration: piksel → santimetre çevriminin dayanağı.
+    #
+    # bed_width  (varsayılan) Kasa ağzının genişliği cetvel kabul edilir.
+    #            Dorse genişliği mevzuatla sınırlı (≤ 255 cm) ve sahada tek
+    #            tip olduğu için saha ölçümü gerektirmez; kameranın
+    #            uzaklığından ve kasanın yerden yüksekliğinden etkilenmez.
+    #            Genişlik referanstır, BOY ölçülür.
+    #
+    # pixels_per_meter  Yukarıdaki pixels_per_meter değeri kullanılır; boy ve
+    #            en'in ikisi de ölçülür. Dikkat: kasa ağzı yerden ~2-3 m
+    #            yüksek olduğu için kameraya daha yakındır ve büyük görünür —
+    #            yer düzleminden alınmış bir ölçek kasayı olduğundan büyük
+    #            ölçer. Ölçeği kasa ağzı yüksekliğinde kalibre edin.
+    calibration: bed_width
+
+    # Kasa ağzının gerçek iç genişliği (cm). Havuz tipi damperli dorsede
+    # tipik değer 230-240 cm. calibration: bed_width iken cetvel budur —
+    # buradaki hata doğrudan boya oranlı olarak yansır (%4 hata → %4 hata).
+    reference_bed_width_cm: 234
+
+    # Kasa duvarının kalınlığı (cm). Dorse DIŞ ölçüsü = ölçülen kasa ağzı +
+    # her kenardan bu değer. Varsayılanla: 234 + 2×8 = 250 cm dış genişlik.
+    # Model kasa ağzını görür, şasi/çamurluk hattını görmez; bu yüzden dorse
+    # dış ölçüsü ölçülmez, bu pay ile türetilir.
+    wall_thickness_cm: 8
+
+    # Brandanın bağlama/kenar payı (cm). 0 = raporlanan branda ölçüsü tam
+    # kasa ağzı ölçüsüdür. Kesim ölçüsü isteniyorsa payı buraya girin.
+    tarp_allowance_cm: 0
+
+    # Müşteriye gösterilen değerin yuvarlanma adımı (cm). 0 = yuvarlama yok.
+    # Ölçüm yaklaşık olduğu için 5 cm'den ince bir hassasiyet iddia etmek
+    # yanıltıcı olur.
+    round_to_cm: 5
+
+    # Karşılıklı kenarlar arasındaki bağıl sapma eşikleri → güven etiketi
+    # (yüksek / orta / düşük). Eşiği aşan kare bu kamera için ALIŞILMADIK
+    # duruyor demektir (kadraj kenarına kaymış araç, yarım kalmış maske);
+    # eğik görüntü tek başına kusur değil.
+    #
+    # Bu kameranın 15 kabul edilmiş örnek karesinde ölçülen dağılım:
+    #   uzun kenar sapması : medyan 0.089, en fazla 0.134
+    #   kısa kenar sapması : medyan 0.363, en fazla 0.433
+    # Kısa kenarların doğal olarak çok daha ayrık olması geniş açılı
+    # objektifin sonucudur — bu yüzden iki eksenin eşiği ayrıdır ve
+    # varsayılanlar ölçülen dağılımın üzerine pay bırakır.
+    max_length_spread_high: 0.20      # bunun altı → yüksek güven
+    max_length_spread_medium: 0.30    # bunun üstü → düşük güven
+    max_width_spread_high: 0.55
+    max_width_spread_medium: 0.70
+
+    # Bu aralığın dışına düşen dorse boyu makul kabul edilmez; sayı
+    # üretilmez (fail-closed). Maske hatasının müşteriye ölçü olarak
+    # gitmesini engeller.
+    min_plausible_bed_length_cm: 300
+    max_plausible_bed_length_cm: 1600
+
+  # Ölçüleri çıktı görselinin üzerine çizer: brandanın orta çizgileri boyunca
+  # iki uçlu ölçü okları + köşede dorse/branda özet paneli.
+  annotation:
+    enabled: true
+    # Yazı boyutu çarpanı. Gerçek boyut görüntü genişliğiyle ölçeklenir
+    # (1920 px referans), böylece küçük kareler de okunur kalır.
+    font_scale: 1.0
+    thickness: 2
+    color_bgr: [255, 255, 255]
+    outline_bgr: [0, 0, 0]
+    # Köşedeki özet paneli. Panel brandadan en uzak köşeye yerleşir.
+    panel: true
+    panel_alpha: 0.55
+
+render:
+  # quad: simulation mode. The tarp is one straight-edged quadrilateral that
+  #   fully covers the detected load area plus a safety margin, so imperfect
+  #   model masks cannot produce ragged borders or an under-covered damper.
+  # mask: legacy fail-closed mode; the visible tarp is hard-clipped to the
+  #   segmentation mask.
+  coverage_mode: quad
+  # Millimetric fit: no centroid scaling, only a ~2 px safety pad so the
+  # tarp corners sit exactly on the physical bed corners.
+  quad_expand_scale: 1.0
+  quad_padding_px: 2.0
+  # Duz-kenarli duvar-fit dortgenini kabul etme esigi. 0.995 fisheye kavisli
+  # kasada dogru duvar-fit'i reddedip cevreleyen (tasan) dikdortgene dusuyordu;
+  # 0.90 duz dortgeni tercih ettirir, kenarlar duvara oturur, tasma olmaz.
+  min_quad_mask_coverage: 0.90
+  # Duz dortgeni kasaya (segmentasyon maskesine) kirp. KAPALI: kirpma, cizilen
+  # sekli maskenin dalgali piksel kenarina indirger; kullanici duz kenar
+  # istiyor. Kenar hizasi artik quad_edge_quantile + quad_fit_ends ile
+  # cozuluyor, kirpmaya gerek yok.
+  quad_clip_to_mask: false
+  # Her kenarin kendi duvarina gore nereye oturacagi. 1.0 = eski davranis:
+  # cizgi TUM maske pikselleri icerde kalana dek disari itilir, yani branda
+  # kasayi CEVRELER (olcum 2026-07-26: el etiketine gore ort. +12 px disarida).
+  # Dusuk deger cizgiyi duvarin uzerine oturtur. 0.40 olcumle secildi:
+  # el etiketine ort. sapma +1.4 px (kil payi ortme yonunde), IoU 0.953.
+  quad_edge_quantile: 0.40
+  # Uc kesimlerini de kendi duvarina fit et. false = uclar zorla uzun eksene
+  # DIK kesilir; perspektifte kasanin ucu egik goruntulendigi icin bu tek
+  # basina ~9 px hizasizlik uretiyordu. true: dort kenar da duvara oturur,
+  # sekil yine duz kenarli dortgen kalir.
+  quad_fit_ends: true
+  # Dortgeni merkeze dogru hafif ic-cek: dort duz kenar (UCLAR dahil) kasa
+  # icinde kalir, koseler duz cizgi olur (dalgali kirpma yerine). 1.0 = kapali.
+  # 2026-07-26 olcumu (5 kare): 0.95 kasanin %3-4'unu ortusuz birakip
+  # min_mask_coverage 0.98 kapisina takiliyordu (render_coverage_violation);
+  # 1.0'da kapsama tam 1.0, tasma yine 0.0 (quad_clip_to_mask hallediyor).
+  quad_shrink_scale: 1.0
+  min_mask_coverage: 0.98
+  # Fitted polygon is replaced by the clean rotated rectangle when the
+  # rectangle is at most this fraction larger in area. Near-top-down dampers
+  # get a true rectangle; strong-perspective views keep the trapezoid.
+  quad_rect_snap_tolerance: 0.15
+  # false: the simulated tarp also covers timestamp/watermark regions instead
+  # of leaving rectangular notches in its straight edges (legacy: true).
+  quad_protect_rois: false
+  color_bgr: [58, 118, 67]
+  alpha: 0.74
+  texture_width: 1024
+  texture_height: 512
+  weave_spacing: 11
+  weave_strength: 0.055
+  wrinkle_count: 7
+  wrinkle_amplitude: 0.12
+  wrinkle_sigma: 34.0
+  edge_feather_px: 2
+  random_seed: 42
+  hard_clip_to_mask: true
+  cover_full_segmentation_mask: true
+  full_coverage_padding_px: 2.0
+  outline_color_bgr: [30, 70, 38]
+  outline_width_px: 3
+  protect_rois:
+    - name: timestamp
+      normalized: true
+      x1: 0.000
+      y1: 0.000
+      x2: 0.340
+      y2: 0.125
+    - name: watermark
+      normalized: true
+      x1: 0.635
+      y1: 0.835
+      x2: 1.000
+      y2: 1.000
+
+inference:
+  extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]
+  recursive: true
+  output_extension: ".png"
+  fail_on_rejected: false
+  save_original: true
+  save_mask_debug: true
+  save_detection_debug: true
+  report_indent: 2
+  continue_on_error: true
+
+web:
+  host: 127.0.0.1
+  port: 8000
+  max_upload_bytes: 12582912
+  multipart_overhead_bytes: 1048576
+  max_image_width: 4096
+  max_image_height: 4096
+  max_image_pixels: 16777216
+  max_concurrent_requests: 2
+  artifact_ttl_seconds: 900
+  max_artifact_tokens: 256
+  max_persisted_web_files: 120
+  request_timeout_seconds: 120
+  allowed_extensions: [".jpg", ".jpeg", ".png"]
+  upload_field_name: image
+
+debug:
+  mask_color_bgr: [0, 200, 255]
+  mask_alpha: 0.38
+  polygon_color_bgr: [0, 0, 255]
+  polygon_thickness: 3
