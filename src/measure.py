@@ -77,6 +77,20 @@ DEFAULTS: dict[str, Any] = {
     "max_plausible_bed_length_cm": 1600.0,
 }
 
+# Kasa derinligi TAHMINI icin varsayilan tablo. Derinlik goruntuden
+# olculemez (kasa dibi tepeden bakan tek kamerada guvenilir gorunmuyor);
+# arac sinifi ile birlikte degistigi icin olculen boy kaba bir gostergedir.
+DEPTH_DEFAULTS: dict[str, Any] = {
+    "enabled": True,
+    "default_cm": 140.0,
+    "by_length_cm": [
+        {"max_length_cm": 450.0, "depth_cm": 90.0},
+        {"max_length_cm": 600.0, "depth_cm": 120.0},
+        {"max_length_cm": 750.0, "depth_cm": 140.0},
+        {"max_length_cm": 1600.0, "depth_cm": 155.0},
+    ],
+}
+
 
 def _mapping(config: Mapping[str, Any] | None, key: str) -> Mapping[str, Any]:
     value = (config or {}).get(key)
@@ -110,6 +124,63 @@ def _rounded(value: float, step: float) -> float:
     if step <= 0:
         return round(float(value), 1)
     return float(round(float(value) / step) * step)
+
+
+def _depth_estimate(
+    bed_length_cm: float, section: Mapping[str, Any]
+) -> tuple[float | None, str]:
+    """Olculen boya gore kasa derinligini TAHMIN et.
+
+    Bu deger olculmez, siniflandirilir: boy hangi araliga dusuyorsa o
+    araligin tipik derinligi verilir.  Hata payi buyuktur (+-20-25 cm), bu
+    yuzden kaynak alani her zaman ``estimated_from_length`` olarak
+    isaretlenir ve arayuz bunu "tahmin" rozetiyle gosterir; kullanici
+    duzeltince kaynak ``user`` olur.
+    """
+
+    table = section.get("depth_estimate")
+    if table is None:
+        table = DEPTH_DEFAULTS
+    if not isinstance(table, Mapping):
+        raise MeasurementError("measurement.dimensions.depth_estimate sozluk olmali")
+
+    enabled = table.get("enabled", DEPTH_DEFAULTS["enabled"])
+    if not isinstance(enabled, bool):
+        raise MeasurementError(
+            "measurement.dimensions.depth_estimate.enabled mantiksal olmali"
+        )
+    if not enabled:
+        return None, "disabled"
+
+    default_cm = table.get("default_cm", DEPTH_DEFAULTS["default_cm"])
+    if isinstance(default_cm, bool) or not isinstance(default_cm, (int, float)):
+        raise MeasurementError(
+            "measurement.dimensions.depth_estimate.default_cm sayisal olmali"
+        )
+
+    rows = table.get("by_length_cm", DEPTH_DEFAULTS["by_length_cm"])
+    if not isinstance(rows, Sequence) or isinstance(rows, (str, bytes)):
+        raise MeasurementError(
+            "measurement.dimensions.depth_estimate.by_length_cm liste olmali"
+        )
+
+    # Kucukten buyuge sirala ki config'teki satir sirasi sonucu degistirmesin.
+    parsed: list[tuple[float, float]] = []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise MeasurementError("depth_estimate.by_length_cm satirlari sozluk olmali")
+        limit = row.get("max_length_cm")
+        depth = row.get("depth_cm")
+        for value, label in ((limit, "max_length_cm"), (depth, "depth_cm")):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise MeasurementError(f"depth_estimate.by_length_cm.{label} sayisal olmali")
+        parsed.append((float(limit), float(depth)))
+    parsed.sort(key=lambda item: item[0])
+
+    for limit, depth in parsed:
+        if bed_length_cm <= limit:
+            return round(depth, 1), "estimated_from_length"
+    return round(float(default_cm), 1), "estimated_default"
 
 
 def _edge_pair(length_a: float, length_b: float) -> tuple[float, float]:
@@ -304,7 +375,12 @@ def measure_dimensions(
         },
         "pixels": _pixel_report(axes),
         "bed": _dimension_entry(
-            bed_length, bed_width, round_step, length_source, width_source
+            bed_length,
+            bed_width,
+            round_step,
+            length_source,
+            width_source,
+            depth=_depth_estimate(bed_length, section),
         ),
         "tarp": _dimension_entry(
             tarp_length, tarp_width, round_step, length_source, width_source
@@ -331,6 +407,7 @@ def _dimension_entry(
     round_step: float,
     length_source: str,
     width_source: str,
+    depth: tuple[float | None, str] | None = None,
 ) -> dict[str, Any]:
     # Yalnizca olculen deger yuvarlanir. Referanstan gelen deger tanimi
     # geregi kesindir; onu 5'e yuvarlamak 234 cm'i 235 cm gibi gosterip
@@ -345,7 +422,7 @@ def _dimension_entry(
         if width_source == "measured"
         else round(float(width_cm), 1)
     )
-    return {
+    entry = {
         "length_cm": rounded_length,
         "width_cm": rounded_width,
         "length_cm_raw": round(float(length_cm), 1),
@@ -356,3 +433,10 @@ def _dimension_entry(
         # piksel alanindan degil bu iki degerden hesaplanir.
         "area_m2": round(rounded_length * rounded_width / 10_000.0, 2),
     }
+    if depth is not None:
+        depth_cm, depth_source = depth
+        entry["depth_cm"] = depth_cm
+        # Kaynak hicbir zaman "measured" olmaz: derinlik olculmuyor, tahmin
+        # ediliyor. Arayuz bu alana bakip "tahmin" rozetini gosterir.
+        entry["depth_source"] = depth_source
+    return entry

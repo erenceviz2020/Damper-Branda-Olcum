@@ -309,6 +309,25 @@ measurement:
     min_plausible_bed_length_cm: 300
     max_plausible_bed_length_cm: 1600
 
+    # --- Kasa derinliği TAHMİNİ (v6.3) --------------------------------------
+    # Derinlik ÖLÇÜLMEZ, sınıflandırılır. Tepeden bakan tek kamerada kasa dibi
+    # güvenilir görünmüyor (kasa dolu, gölgeli ya da içinde katlı branda var),
+    # bu yüzden derinlik ölçülen boya göre tipik değerden türetilir.
+    # Hata payı ±20-25 cm — arayüzde "tahmin" rozetiyle gösterilir ve
+    # kullanıcı düzeltebilir. Gerçek ölçüm için kasa dibini tanıyan ikinci bir
+    # segmentasyon sınıfı + tek seferlik saha kalibrasyonu gerekir.
+    #
+    # Boy <= max_length_cm olan İLK satır seçilir (satırlar küçükten büyüğe
+    # sıralanır, config'teki yazım sırası sonucu değiştirmez).
+    depth_estimate:
+      enabled: true
+      default_cm: 140            # hiçbir satıra girmeyen boy için
+      by_length_cm:
+        - { max_length_cm: 450,  depth_cm: 90  }   # kısa kamyon kasası
+        - { max_length_cm: 600,  depth_cm: 120 }
+        - { max_length_cm: 750,  depth_cm: 140 }   # tipik havuz tipi dorse
+        - { max_length_cm: 1600, depth_cm: 155 }
+
   # Ölçüleri çıktı görselinin üzerine çizer: brandanın orta çizgileri boyunca
   # iki uçlu ölçü okları + köşede dorse/branda özet paneli.
   annotation:

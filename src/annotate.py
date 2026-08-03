@@ -299,9 +299,17 @@ def annotate_dimensions(
 
     if _flag(section, "panel"):
         confidence = CONFIDENCE_LABELS.get(str(dimensions.get("confidence")), "?")
-        lines = [
+        dorse = (
             f"DORSE   boy {_centimetres(bed.get('length_cm'))}"
-            f"   en {_centimetres(bed.get('width_cm'))}",
+            f"   en {_centimetres(bed.get('width_cm'))}"
+        )
+        depth_cm = bed.get("depth_cm")
+        if isinstance(depth_cm, (int, float)) and not isinstance(depth_cm, bool):
+            # Tepeden bakan goruntude derinlik gorunmez; tilde ve "tahmin"
+            # etiketi bu sayinin olculmedigini acikca soyler.
+            dorse += f"   derinlik ~{_centimetres(depth_cm)} (tahmin)"
+        lines = [
+            dorse,
             f"BRANDA  boy {_centimetres(tarp.get('length_cm'))}"
             f"   en {_centimetres(tarp.get('width_cm'))}",
             f"yaklasik olcum - guven: {confidence}",

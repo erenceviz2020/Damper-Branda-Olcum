@@ -83,6 +83,9 @@ def _olcu_ozeti(measurement: dict[str, Any], status: Any) -> dict[str, Any]:
         "hesaplandi": hesaplandi,
         "dorse_uzunluk_cm": bed.get("length_cm") if hesaplandi else None,
         "dorse_genislik_cm": bed.get("width_cm") if hesaplandi else None,
+        # Derinlik olculmez, tahmin edilir -- kaynak alani bunu soyler.
+        "dorse_derinlik_cm": bed.get("depth_cm") if hesaplandi else None,
+        "derinlik_kaynagi": bed.get("depth_source") if hesaplandi else None,
         "branda_uzunluk_cm": tarp.get("length_cm") if hesaplandi else None,
         "branda_genislik_cm": tarp.get("width_cm") if hesaplandi else None,
         "guven": (
