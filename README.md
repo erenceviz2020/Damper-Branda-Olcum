@@ -1,14 +1,16 @@
-# Damper Branda Simülasyonu — v6.2
+# Damper Branda Simülasyonu — v6.3
 
 Kamera karesindeki **açık damper kasasını** segmentasyon modeliyle bulur,
-kasa ağzına birebir oturan düz kenarlı bir branda görseli bindirir ve
+kasa ağzına birebir oturan düz kenarlı bir branda görseli bindirir,
 **dorse ile brandanın yaklaşık en/boy ölçüsünü** santimetre olarak çıkarıp
-görselin üzerine yazar. Web arayüzü, tek görsel / toplu klasör işleme ve
-modeli yeniden eğitme araçları paketin içindedir.
+görselin üzerine yazar ve **dorseye kaç adet yük sığdığını, branda hizasının
+aşılıp aşılmadığını** hesaplar. Web arayüzü, tek görsel / toplu klasör işleme
+ve modeli yeniden eğitme araçları paketin içindedir.
 
-> **v6.1'den farkı:** en/boy ölçümü eklendi (bölüm 9). Örtme geometrisi,
-> model ve doğrulama kapıları v6.1 ile birebir aynıdır — 17 örnek karede
-> aynı 15 kabul / 2 ret sonucu alınır.
+> **v6.2'den farkı:** kasa derinliği tahmini (bölüm 9), yük yerleştirme
+> hesabı ve arayüzü (bölüm 10) eklendi; sunucu FastAPI'ye taşındı.
+> Örtme geometrisi, model ve doğrulama kapıları **değişmedi** — 17 örnek
+> karede aynı 15 kabul / 2 ret sonucu alınır.
 
 ---
 
@@ -57,6 +59,12 @@ uygulanır, ayrıca bir düğmeye basmanız gerekmez.** Soldaki alanda orijinal,
 sağdaki alanda örtülmüş hali görünür. "Yeniden Uygula" düğmesi yalnızca aynı
 görseli tekrar işlemek için vardır.
 
+Ölçüler çıktıktan sonra soldaki formdan yükleyeceğiniz yükün ölçülerini ve
+adedini girip **Onayla**'ya basın: kaç adet sığdığı ve branda hizasının
+aşılıp aşılmadığı hesaplanır (bölüm 10).
+
+Etkileşimli API dokümantasyonu: `http://127.0.0.1:8000/docs`
+
 ### Komut satırından toplu işleme
 
 ```
@@ -74,6 +82,7 @@ Sonuçlar: `outputs/` (kabul edilen kareler), `failed/` (reddedilenler),
 |---|---|
 | `ornek_girdiler/` | 17 ham kamera karesi |
 | `ornek_ciktilar/` | Bunların 15'inin öncesi/sonrası görselleri — "sonrası" karelerinde en/boy ölçüsü de çizilidir (bölüm 9) |
+| `ornek_ciktilar/yuk_yerlesimi_*.svg` / `.json` | Yük yerleşiminin taşan ve taşmayan örnek çıktıları (bölüm 10) |
 | `ornek_branda_koordinatlari.json` | İlk 14 karenin branda köşe koordinatları + ölçüleri (bkz. bölüm 8) |
 
 `13–15` numaralı örnekler kadrajın sağ kenarına yakın park etmiş kamyonlar —
@@ -176,6 +185,7 @@ Tümü `config.yaml` içinde, satır satır Türkçe açıklamalı.
 | `measurement.dimensions.calibration` | `bed_width` | En/boy ölçümünün dayanağı — bkz. bölüm 9 |
 | `measurement.dimensions.reference_bed_width_cm` | 234 | Kasa ağzı referans genişliği (cetvel) |
 | `measurement.dimensions.wall_thickness_cm` | 8 | Dorse dış ölçüsü için kenar payı |
+| `measurement.dimensions.depth_estimate` | tablo | Boya göre kasa derinliği tahmini — bkz. bölüm 9 |
 | `measurement.annotation.enabled` | `true` | Ölçüleri çıktı görseline çizer |
 
 > **Web arayüzü config'i açılışta okur.** `config.yaml`'ı değiştirdikten
@@ -238,9 +248,13 @@ Eğitim, paketteki v6 modeli üzerine ince ayar yapar ve sonucu
 |---|---|
 | `BASLAT_MAC.command` | macOS: kurulum + web arayüzünü başlatır (sağ tık → Aç) |
 | `BASLAT_WINDOWS.cmd` | Windows: kurulum + web arayüzünü başlatır |
-| `web_server.py`, `web/` | Web arayüzü |
-| `src/measure.py` | Yaklaşık en/boy hesabı (bölüm 9) |
+| `web_server.py` | Sunucuyu başlatır (FastAPI + uvicorn) |
+| `src/api.py`, `web/` | HTTP rotaları ve tarayıcı arayüzü |
+| `src/web_core.py` | Yükleme doğrulaması, artifact yetkilendirme, eşzamanlılık sınırı |
+| `src/measure.py` | Yaklaşık en/boy + derinlik tahmini (bölüm 9) |
 | `src/annotate.py` | Ölçüleri çıktı görseline çizer |
+| `src/planner.py` | Yük yerleştirme hesabı (bölüm 10) |
+| `test_planner.py` | Yerleştirme hesabının testleri (`python test_planner.py`) |
 | `infer.py` | Komut satırından tek görsel / klasör işleme |
 | `ort_qa.py` | Sonuçlardan QA kontak sayfası üretir |
 | `branda_json.py` | Branda köşe koordinatlarını JSON olarak dışa aktarır (bölüm 8) |
@@ -429,15 +443,260 @@ boyu `min/max_plausible_bed_length_cm` aralığının dışına düşerse **say�
 .venv\Scripts\python infer.py ornek_girdiler
 ```
 
+### Kasa derinliği (v6.3) — ölçülmez, tahmin edilir
+
+Derinlik en/boy gibi ölçülemez. Ölçüm brandanın dörtgeninden çıkıyor; o
+dörtgen kasanın **ağzı**, yani üst düzlemi. Derinliği görüntüden çıkarmak
+için kasanın **dibini** de görmek gerekir; örnek karelerde kasalar dolu
+(mıcır, kömür), boş olanlarda ise dip gölge ve katlı branda yüzünden
+güvenilir bir kenar vermiyor.
+
+Bu yüzden derinlik **sınıflandırılır**: ölçülen boy hangi aralığa düşüyorsa
+o sınıfın tipik derinliği verilir (`config.yaml` →
+`measurement.dimensions.depth_estimate`).
+
+| Ölçülen boy | Tahmin | Tipik araç |
+|---|---|---|
+| ≤ 450 cm | 90 cm | kısa kamyon kasası |
+| ≤ 600 cm | 120 cm | |
+| ≤ 750 cm | 140 cm | tipik havuz tipi dorse |
+| ≤ 1600 cm | 155 cm | uzun dorse |
+
+**Hata payı ±20-25 cm.** Rapor ve JSON'da kaynak alanı
+(`depth_source: estimated_from_length`) bu değerin ölçülmediğini söyler;
+arayüzde alanın yanında **tahmin** rozeti çıkar ve kullanıcı düzeltebilir.
+Yük hesabı doğrudan bu sayıya dayandığı için, biliniyorsa gerçek derinliğin
+girilmesi sonucu belirgin şekilde iyileştirir.
+
+Gerçek ölçüm isteniyorsa: kasa dibini/yan panelini tanıyan ikinci bir
+segmentasyon sınıfı etiketlenip model yeniden eğitilmeli (bölüm 6) ve
+sahada bir kez bilinen derinlikte bir araçla kalibrasyon yapılmalı. Ayrı bir
+faz; bu pakete dahil değil.
+
 ### Kapatmak
 
 `config.yaml` → `measurement.dimensions.enabled: false` ölçümü tamamen
 kapatır; `measurement.annotation.enabled: false` ölçümü sürdürür ama
 görsele çizmez (rapor ve arayüzde görünmeye devam eder).
+`depth_estimate.enabled: false` yalnızca derinlik tahminini kapatır.
 
 ---
 
-## 10. Sorun giderme
+## 10. Yük yerleştirme (v6.3)
+
+Arayüzde dorse ölçüleri ölçümden **ön dolu** gelir (düzenlenebilir), altına
+yüklenecek yük girilir. Sistem ne kadarının sığdığını, **branda hizasının
+aşılıp aşılmadığını** ve aşılıyorsa kaç santimetre aştığını hesaplar.
+
+### Yük tipi — hesaplama yöntemini bu belirler
+
+İnşaat malzemesi iki farklı biçimde gelir ve hesabı tamamen farklıdır.
+Kullanıcı arayüzden seçer, sistem varsaymaz:
+
+| Yük tipi | Örnek | Girdiler | Hesap |
+|---|---|---|---|
+| **Ayrık birim** | çuvallı çimento, tuğla, briket, fayans, paletli yük | en × boy × yükseklik, adet, istiflenebilir mi, birim ağırlık | Izgara istifleme |
+| **Dökme** | kum, çakıl, mıcır, dökme çimento, toprak | malzeme, tonaj **ya da** m³, tepeleme mi | Hacim + doğal şev açısı |
+
+Dökme seçildiğinde malzemenin yoğunluğu ve doğal şev açısı tablodan gelir
+(`src/planner.py` → `MALZEMELER`, `GET /api/materials` ile de okunabilir);
+kullanıcı ezberden sayı girmez. Dökme hesabı kasa derinliğini **zorunlu**
+kılar — hacim ona dayanır.
+
+### "Branda hizası" ne demek?
+
+Branda kasa duvarının **üstüne** oturur, yani branda hizası = kasa ağzı
+düzlemi. Hesabın tek kısıtı budur:
+
+```
+istif yüksekliği ≤ kasa derinliği
+```
+
+### Taşıma limiti (tonaj) — opsiyonel ama önemli
+
+**İnşaat malzemesinde bağlayıcı kısıt genelde branda hizası değil, ağırlıktır.**
+Örnek: 760 × 250 × 155 cm kasa hacmen 45,6 ton kum alır; 50 kg'lık çuvaldan
+760 adet (38 ton) sığar. İkisi de yasal taşıma limitinin çok üstüdür.
+
+Arayüzdeki **"Dorse taşıma kapasitesi (ton)"** alanı boş bırakılabilir —
+o zaman hiçbir davranış değişmez. Doldurulursa kapasite ayrıca ağırlıkla
+sınırlanır ve hangi kısıtın bağladığı `kisit` alanında raporlanır
+(`hacim` / `tonaj`).
+
+Ayrık birimde bunun çalışması için **birim ağırlık** da girilmelidir; sadece
+biri girilirse ağırlık kısıtı uygulanmaz.
+
+> **Branda hizası aşımı her zaman HACİM kapasitesine göre hesaplanır.** Tonaj
+> limiti dorseyi ilgilendirir, brandayı değil — bu yüzden
+> `asim_baslangic_adet` tonajdan değil `hacim_kapasitesi_adet`'ten türer.
+
+25 ton limitle yukarıdaki çuval örneği: hacmen 760, ağırlıkça 500 → kapasite
+**500 torba**, kısıt `tonaj`, branda hizası aşılmıyor. Arayüzde ağırlıkla
+elenen kısım çizimde kesikli sarıyla ayrılır (kırmızı değil — brandayı
+aşmıyor, sadece taşınamıyor).
+
+### Ayrık birim: yerleştirme modeli
+
+Izgara istifleme. Bir katmanda yükler tek yönelimde satır/sütun dizilir; iki
+yönelim (düz ve 90° çevrilmiş) denenip çok alan seçilir. Katmanlar üst üste
+yığılır.
+
+```
+düz       : ⌊kasa_boy / yük_boy⌋ × ⌊kasa_en / yük_en⌋
+çevrilmiş : ⌊kasa_boy / yük_en⌋ × ⌊kasa_en / yük_boy⌋
+katman    = büyük olan
+kat       = ⌊kasa_derinlik / yük_yükseklik⌋      (istiflenemezse 1)
+kapasite  = katman × kat
+```
+
+**Bilinçli sınır:** bir katmanda karışık yönelim (bir kısmı düz, kalan şeride
+çevrilmiş) hesaba katılmaz — gerçek kapasite bazen birkaç adet daha fazla
+olabilir. Tercih, sonucun denetlenebilir olmasından yana: "6 × 3 dizilim ×
+3 kat" elle doğrulanabilir, bin-packing çözücüsünün çıktısı doğrulanamaz.
+
+### Çıktılar
+
+| Alan | Anlamı |
+|---|---|
+| `kapasite_adet` | Kasaya toplam kaç adet sığar |
+| `sigan_adet` / `fazlalik_adet` | Yerleşen / dışarıda kalan adet |
+| `asildi`, `asim_cm` | Branda hizası aşıldı mı, kaç cm |
+| `asim_baslangic_adet` | Kaçıncı adetten itibaren hiza aşılır |
+| `kullanilan_kat`, `dolu_yukseklik_cm` | Kaç kat çıkıldı, istif kaç cm |
+| `kalan_yukseklik_cm`, `kalan_adet_kapasitesi` | Branda hizasına kalan boşluk |
+| `taban_doluluk_orani`, `hacim_doluluk_orani` | Doluluk oranları |
+| `durum` | `uygun` · `asildi` · `kapasite_yetersiz` · `sigmiyor_taban` · `sigmiyor_yukseklik` |
+
+`asildi`, `kapasite_yetersiz` ve `tonaj_limiti_asildi` **ayrı** durumlardır:
+
+- `asildi` — kısıt yükseklik; istiflemeye devam etmek brandayı aşardı, `asim_cm` anlamlıdır
+- `kapasite_yetersiz` — yük istiflenemiyor ya da derinlik girilmemiş; yer yok ama branda aşılmıyor
+- `tonaj_limiti_asildi` — yer var, ağırlık yetmiyor; branda hizasıyla ilgisi yok
+
+Üçünü aynı saymak yanıltıcı olurdu: kullanıcı "brandayı mı aşıyorum yoksa
+ağırlık mı yetmiyor" sorusunun cevabını farklı bir işlemle çözer.
+
+### Dökme yük: hesap
+
+```
+taban alanı        = kasa_boy × kasa_en
+hizaya kadar hacim = taban alanı × kasa_derinlik
+istenen hacim      = tonaj / yoğunluk        (m³ girildiyse doğrudan)
+düz dolum yüksek.  = istenen hacim / taban alanı
+```
+
+**Tepeleme yükleme** işaretlenirse malzeme kasa ağzının üzerinde doğal şev
+açısıyla bir sırt oluşturur:
+
+```
+tepe yüksekliği = (kasa_en / 2) × tan(şev açısı)
+```
+
+Kum için (şev açısı 34°, en 250 cm) bu **84 cm** eder. Yani 25 ton kum düz
+doldurulunca 85 cm'de kalıp hizanın 70 cm altında olsa bile, tepeleme
+yüklenirse hiza **14 cm aşılır**. Dökmede brandayı aşan şey genelde doldurma
+değil, tepelemedir — rapor bunu `asim_tepeleme_yuklemeden` uyarısıyla ayırt
+eder.
+
+Sırt hacmi uçları kapalı prizma yerine düz prizma olarak alınır; bu gerçek
+hacmi biraz **fazla** gösterir — branda planlamasında güvenli yön budur.
+
+| Malzeme | Yoğunluk (t/m³) | Şev açısı |
+|---|---|---|
+| Kum | 1,55 | 34° |
+| Çakıl | 1,60 | 37° |
+| Mıcır | 1,50 | 38° |
+| Dökme çimento | 1,45 | 30° |
+| Toprak | 1,45 | 35° |
+
+Değerler gevşek (yığında) haldedir; sahada farklıysa `src/planner.py` →
+`MALZEMELER` tablosundan değiştirilir ya da API'ye `density_t_m3` /
+`repose_angle_deg` geçilerek geçersiz kılınır.
+
+### Arayüzdeki uyarı ve çizim
+
+Yük alanları yazılırken (300 ms gecikmeyle) hesap yenilenir ve aşım varsa
+uyarı çıkar — **Onayla'ya basmadan önce** görülür. Onayla, yan kesit çizimini
+ve özet panelini açar: kasa kesiti, kesikli **branda hizası**, istif
+katmanları ve hizayı aşan kısım kırmızıyla, yanında `+N cm taşıyor` etiketi.
+
+Hesap yalnızca sunucuda (`src/planner.py`) durur; tarayıcıda kopyası yoktur,
+bu yüzden ikisi ayrışamaz.
+
+### Örnek çıktılar
+
+İki uç durum, aynı dorse ve aynı yükle — tek fark adet. Görseller uygulamanın
+kendi ürettiği çizimdir, elle hazırlanmamıştır.
+
+**Sığıyor — 54 adet** (`ornek_ciktilar/yuk_yerlesimi_tasmayan.svg`)
+
+![Branda hizası aşılmıyor](ornek_ciktilar/yuk_yerlesimi_tasmayan.svg)
+
+3 kat × 18 = 54 adet tam sığıyor; istif 120 cm, branda hizasına **35 cm**
+kalıyor. Kesikli yeşil çizgi branda hizası.
+
+**Aşıyor — 60 adet** (`ornek_ciktilar/yuk_yerlesimi_tasan.svg`)
+
+![Branda hizası 5 cm aşılıyor](ornek_ciktilar/yuk_yerlesimi_tasan.svg)
+
+Aynı kasaya 60 adet istendiğinde 4. kat gerekiyor: 4 × 40 = 160 cm, kasa
+derinliği 155 cm → **5 cm aşım**. Hizayı aşan katman kırmızı, hiza çizgisi de
+kırmızıya dönüyor. 6 adet dışarıda kalıyor; **55. adetten itibaren** hiza aşılır.
+
+Her iki durumun ham API cevabı da pakette:
+`ornek_ciktilar/yuk_yerlesimi_tasmayan.json` ve `..._tasan.json`.
+
+### API
+
+`POST /api/plan` — arayüzden bağımsız olarak da kullanılabilir. `yuk_tipi`
+hangi hesabın çalışacağını belirler.
+
+**Ayrık birim:**
+
+```json
+{
+  "yuk_tipi": "ayrik",
+  "bed":  { "length_cm": 700, "width_cm": 234, "depth_cm": 140 },
+  "load": { "length_cm": 120, "width_cm": 80, "height_cm": 40,
+            "quantity": 35, "stackable": true, "unit_weight_kg": 50 },
+  "payload_limit_t": 25
+}
+```
+
+Bu örnek (limit olmadan): katman 5 × 2 = 10, kat 3, kapasite 30 → 35 adet
+istendiğinde fazlalık 5, gereken 4 kat = 160 cm, **aşım 20 cm**.
+
+**Dökme:**
+
+```json
+{
+  "yuk_tipi": "dokme",
+  "bed":  { "length_cm": 760, "width_cm": 250, "depth_cm": 155 },
+  "bulk": { "material": "kum", "tonnage_t": 25, "heaped": true },
+  "payload_limit_t": 25
+}
+```
+
+Bu örnek: 16,13 m³ → düz dolum 85 cm, tepeleme sırtı +84 cm, **aşım 14,2 cm**.
+
+`payload_limit_t` her iki tipte de opsiyoneldir. `GET /api/materials` tanımlı
+malzemeleri ve varsayılan değerlerini döndürür. Etkileşimli API
+dokümantasyonu sunucu açıkken `/docs` adresinde.
+
+### Testler
+
+```
+.venv\Scripts\python test_planner.py
+```
+
+Elle hesaplanmış **89 vakayı** doğrular: temel kapasite, aşım, döndürme
+kazancı, tam bölünme (kayan nokta), tabana/yüksekliğe sığmama, istiflenemez
+yük, derinliğin bilinmediği durum, tonaj kısıtının kapasiteyi sınırlaması,
+dökme hacim/tonaj hesabı, tepeleme aşımı ve geçersiz girdilerin reddi.
+
+---
+
+## 11. Sorun giderme
 
 **macOS: "geliştirici doğrulanamadı" / dosya açılmıyor** — `BASLAT_MAC.command`
 üzerine **sağ tık → Aç**, sonra uyarıda **Aç**. Bu, internetten indirilen tüm
@@ -467,8 +726,21 @@ içindeki `opencv-python-headless==4.10.0.84` satırını
 Apple Silicon'da ~1.5-2 GB, Intel Mac'te ~1 GB. Sonraki açılışlar birkaç
 saniyedir.
 
-**Port 8000 dolu** — başka bir uygulama kullanıyor. `web_server.py` içinde
-port değiştirilebilir.
+**Port 8000 dolu** — başka bir uygulama kullanıyor. Kalıcı değişiklik için
+`config.yaml` → `web.port`; tek seferlik için:
+
+```
+.venv\Scripts\python web_server.py --port 8010
+```
+
+**"ModuleNotFoundError: fastapi" / "uvicorn"** — v6.3 ile üç yeni paket geldi
+(`fastapi`, `uvicorn`, `python-multipart`). `BASLAT` betikleri bunu kendisi
+halleder: kurulum işareti v6.3'te yenilendiği için eski bir `.venv` ilk
+açılışta paketleri otomatik tamamlar. Elle kurmak isterseniz:
+
+```
+.venv\Scripts\python -m pip install -r requirements.txt
+```
 
 **Config değişikliği etkisiz** — web sunucusu config'i açılışta okur,
 yeniden başlatın.
