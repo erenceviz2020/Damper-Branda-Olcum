@@ -23,11 +23,11 @@ if [ ! -x ".venv/bin/python" ]; then
   "$PYTHON_LAUNCHER" -m venv .venv
 fi
 
-if [ ! -f ".venv/.damper-v4-ready" ]; then
+if [ ! -f ".venv/.damper-v63-ready" ]; then
   echo "Gerekli paketler kuruluyor. Bu işlem ilk açılışta birkaç dakika sürebilir..."
   ".venv/bin/python" -m pip install --upgrade pip
   ".venv/bin/python" -m pip install -r requirements.txt
-  ".venv/bin/python" -c "from pathlib import Path; Path('.venv/.damper-v4-ready').touch()"
+  ".venv/bin/python" -c "from pathlib import Path; Path('.venv/.damper-v63-ready').touch()"
 fi
 
 (sleep 2; open "http://127.0.0.1:8000/") &

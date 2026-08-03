@@ -27,13 +27,13 @@ if not exist ".venv\Scripts\python.exe" (
   if errorlevel 1 goto :error
 )
 
-if not exist ".venv\.damper-v4-ready" (
+if not exist ".venv\.damper-v63-ready" (
   echo Gerekli paketler kuruluyor. Bu islem ilk acilista birkac dakika surebilir...
   ".venv\Scripts\python.exe" -m pip install --upgrade pip
   if errorlevel 1 goto :error
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt
   if errorlevel 1 goto :error
-  ".venv\Scripts\python.exe" -c "from pathlib import Path; Path(r'.venv/.damper-v4-ready').touch()"
+  ".venv\Scripts\python.exe" -c "from pathlib import Path; Path(r'.venv/.damper-v63-ready').touch()"
   if errorlevel 1 goto :error
 )
 
