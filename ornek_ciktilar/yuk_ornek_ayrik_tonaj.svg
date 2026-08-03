@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 452" width="780" height="452" font-family="Segoe UI, Inter, system-ui, sans-serif" role="img" aria-label="Ayrık birim — yer var, ağırlık yetmiyor">
+  <style>
+    .card { fill:#fff; stroke:#dce4df; }
+    .title { fill:#17241f; font-size:17px; font-weight:600; }
+    .sub { fill:#66766f; font-size:12px; }
+    .cell { fill:#f5f8f6; stroke:#e4ebe7; }
+    .cell.alert { fill:#fff0f0; stroke:#f0cccc; }
+    .cell-label { fill:#66766f; font-size:10.5px; }
+    .cell-value { fill:#17241f; font-size:17px; font-weight:600; }
+    .cell-value.alert { fill:#b3353a; }
+    .pill { fill:#fff0f0; }
+    .pill-text { fill:#b3353a; font-size:11.5px; font-weight:600; }
+    .note { fill:#66766f; font-size:11px; }
+    .diagram-bed { fill:none; stroke:#7d8f88; stroke-width:2; }
+    .diagram-floor { stroke:#7d8f88; stroke-width:3; }
+    .diagram-box { fill:#9ccdb8; stroke:#055b46; stroke-width:1; }
+    .diagram-box.heavy { fill:#f3e2bd; stroke:#9a6410; stroke-dasharray:2 2; }
+    .diagram-tarp { fill:none; stroke:#055b46; stroke-width:2; stroke-dasharray:7 5; }
+    .diagram-tarp.breached { stroke:#b3353a; }
+    .diagram-label { fill:#66766f; font-size:11px; }
+    .diagram-label.warn { fill:#b3353a; font-weight:600; }
+    .bulk-fill { fill:#d9b98a; stroke:#9a6410; stroke-width:1; }
+    .bulk-heap { fill:#e8c99a; stroke:#9a6410; stroke-width:1; }
+    .bulk-heap.over { fill:#f0cdb0; stroke:#b3353a; }
+    .bulk-level { fill:none; stroke:#9a6410; stroke-width:1.5; stroke-dasharray:4 4; }
+  </style>
+<rect class="card" fill="#fff" stroke="#dce4df" x="0.5" y="0.5" width="779" height="451" rx="14"/>
+<text class="title" fill="#17241f" font-size="17" font-weight="600" x="24" y="34">Ayrık birim — yer var, ağırlık yetmiyor</text>
+<text class="sub" fill="#66766f" font-size="12" x="24" y="55">Dorse 760 × 250 × 155 cm · Çimento torbası 60 × 40 × 15 cm, 50 kg · 760 adet istendi · Taşıma limiti 25 ton</text>
+<g transform="translate(108,66)">
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="188.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="171.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="154.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="137.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="120.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="334.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="386.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="412.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="464.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="490.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="516.0" y="102.8" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="74.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="100.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="152.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="178.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="230.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="256.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="308.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="334.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="360.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="386.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="412.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="438.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="464.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="490.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="516.0" y="85.6" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="48.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="74.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="100.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="126.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="152.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="178.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="204.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="230.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="256.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="282.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="308.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="334.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="360.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="386.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="412.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="438.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="464.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="490.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="516.0" y="68.4" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="48.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="74.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="100.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="126.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="152.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="178.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="204.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="230.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="256.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="282.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="308.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="334.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="360.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="386.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="412.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="438.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="464.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="490.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="516.0" y="51.2" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="48.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="74.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="100.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="126.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="152.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="178.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="204.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="230.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="256.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="282.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="308.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="334.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="360.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="386.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="412.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="438.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="464.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="490.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<rect class="diagram-box heavy" fill="#f3e2bd" stroke="#9a6410" stroke-width="1" stroke-dasharray="2 2" x="516.0" y="34.0" width="24.5" height="15.7" rx="1.5"/>
+<text class="diagram-label warn" fill="#b3353a" font-size="11" font-weight="600" x="536" y="20" text-anchor="end">taralı kısım ağırlık limitini aşıyor</text>
+<path class="diagram-bed" fill="none" stroke="#7d8f88" stroke-width="2" d="M 48 28 L 48 206 L 542 206 L 542 28"/>
+<line class="diagram-floor" stroke="#7d8f88" stroke-width="3" x1="42" y1="206" x2="548" y2="206"/>
+<line class="diagram-tarp" fill="none" stroke="#055b46" stroke-width="2" stroke-dasharray="7 5" x1="38" y1="28" x2="552" y2="28"/>
+<text class="diagram-label" fill="#66766f" font-size="11" x="4" y="22">branda hizası 155 cm</text>
+<text class="diagram-label" fill="#66766f" font-size="11" x="295" y="228" text-anchor="middle">kasa boyu 760 cm</text>
+</g>
+<rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="24" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="38" y="341">Sığan adet</text>
+<text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="38" y="364">500 adet</text>
+<rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="209" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="223" y="341">Hacmen sığan</text>
+<text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="223" y="364">760 adet</text>
+<rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="394" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="408" y="341">Ağırlıkla sınır</text>
+<text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="408" y="364">500 adet</text>
+<rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="579" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="593" y="341">Fazlalık</text>
+<text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="593" y="364">260 adet</text>
+<rect class="pill" fill="#fff0f0" x="24" y="390" width="732" height="24" rx="12"/>
+<text class="pill-text" fill="#b3353a" font-size="11.5" font-weight="600" x="38" y="406">Yer var ama ağırlık yetmiyor: 25 ton limitle en fazla 500 adet taşınabilir (kasaya hacmen 760 adet sığıyor). Branda hizası aşılmıyor.</text>
+<text class="note" fill="#66766f" font-size="11" x="24" y="430">19 × 4 dizilim × 10 kat · toplam ağırlık 25 ton · kısıt: tonaj · istif yüksekliği 105 cm.</text>
+</svg>

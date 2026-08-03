@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430"
+     font-family="Segoe UI, Inter, system-ui, sans-serif" role="img"
+     aria-label="Yük yerleşimi: branda hizası 5 cm aşılıyor, 6 adet dışarıda kalıyor">
+  <style>
+    .card { fill: #ffffff; stroke: #dce4df; }
+    .title { fill: #17241f; font-size: 17px; font-weight: 600; }
+    .sub { fill: #66766f; font-size: 12px; }
+    .cell { fill: #f5f8f6; stroke: #e4ebe7; }
+    .cell.alert { fill: #fff0f0; stroke: #f0cccc; }
+    .cell-label { fill: #66766f; font-size: 10.5px; }
+    .cell-value { fill: #17241f; font-size: 17px; font-weight: 600; }
+    .cell-value.alert { fill: #b3353a; }
+    .warn-pill { fill: #fff0f0; }
+    .warn-text { fill: #b3353a; font-size: 11.5px; font-weight: 600; }
+    .note { fill: #66766f; font-size: 11px; }
+    .diagram-bed { fill: none; stroke: #7d8f88; stroke-width: 2; }
+    .diagram-floor { stroke: #7d8f88; stroke-width: 3; }
+    .diagram-box { fill: #9ccdb8; stroke: #055b46; stroke-width: 1; }
+    .diagram-box.over { fill: #f0a9a9; stroke: #b3353a; }
+    .diagram-tarp { stroke: #055b46; stroke-width: 2; stroke-dasharray: 7 5; }
+    .diagram-tarp.breached { stroke: #b3353a; }
+    .diagram-label { fill: #66766f; font-size: 11px; }
+    .diagram-label.warn { fill: #b3353a; font-weight: 600; }
+  </style>
+
+  <rect class="card" fill="#ffffff" stroke="#dce4df" x="0.5" y="0.5" width="759" height="429" rx="14"/>
+  <text class="title" fill="#17241f" font-size="17" font-weight="600" x="24" y="34">Branda hizası 5 cm aşılıyor</text>
+  <text class="sub" fill="#66766f" font-size="12" x="24" y="55">Dorse 760 × 250 × 155 cm  ·  Yük (palet) 120 × 80 × 40 cm  ·  60 adet</text>
+
+  <!-- Uygulamanın ürettiği yan kesit çizimi (web arayüzünden birebir alındı) -->
+  <g transform="translate(100,64)">
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="161.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="117.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="48.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="126.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="204.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="282.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="360.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box" fill="#9ccdb8" stroke="#055b46" stroke-width="1" x="438.0" y="72.5" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box over" fill="#f0a9a9" stroke="#b3353a" stroke-width="1" x="48.0" y="28.0" width="76.5" height="43.0" rx="1.5"/>
+    <rect class="diagram-box over" fill="#f0a9a9" stroke="#b3353a" stroke-width="1" x="126.0" y="28.0" width="76.5" height="43.0" rx="1.5"/>
+    <path class="diagram-bed" fill="none" stroke="#7d8f88" stroke-width="2" d="M 48 33.6 L 48 206 L 542 206 L 542 33.6"/>
+    <line class="diagram-floor" stroke="#7d8f88" stroke-width="3" x1="42" y1="206" x2="548" y2="206"/>
+    <line class="diagram-tarp breached" fill="none" stroke="#b3353a" stroke-width="2" stroke-dasharray="7 5" x1="38" y1="33.6" x2="552" y2="33.6"/>
+    <text class="diagram-label" fill="#66766f" font-size="11" x="4" y="27.6">branda hizası</text>
+    <text class="diagram-label" fill="#66766f" font-size="11" x="4" y="200.0">155 cm</text>
+    <text class="diagram-label warn" fill="#b3353a" font-size="11" font-weight="600" x="538" y="22.0" text-anchor="end">+5 cm taşıyor</text>
+    <text class="diagram-label" fill="#66766f" font-size="11" x="295" y="228" text-anchor="middle">kasa boyu 760 cm</text>
+  </g>
+
+  <rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="24" y="312" width="172" height="56" rx="9"/>
+  <text class="cell-label" fill="#66766f" font-size="10.5" x="38" y="331">Sığan adet</text>
+  <text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="38" y="354">54 adet</text>
+
+  <rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="204" y="312" width="172" height="56" rx="9"/>
+  <text class="cell-label" fill="#66766f" font-size="10.5" x="218" y="331">Toplam kapasite</text>
+  <text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="218" y="354">54 adet</text>
+
+  <rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="384" y="312" width="172" height="56" rx="9"/>
+  <text class="cell-label" fill="#66766f" font-size="10.5" x="398" y="331">Fazlalık</text>
+  <text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="398" y="354">6 adet</text>
+
+  <rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="564" y="312" width="172" height="56" rx="9"/>
+  <text class="cell-label" fill="#66766f" font-size="10.5" x="578" y="331">Branda hizası aşımı</text>
+  <text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="578" y="354">5 cm</text>
+
+  <rect class="warn-pill" fill="#fff0f0" x="24" y="380" width="712" height="24" rx="12"/>
+  <text class="warn-text" fill="#b3353a" font-size="11.5" font-weight="600" x="38" y="396">Branda hizası 5 cm aşılıyor. En fazla 54 adet alınabilir; 55. adetten itibaren hiza aşılır.</text>
+  <text class="note" fill="#66766f" font-size="11" x="24" y="420">6 × 3 dizilim × 3 kat · taban doluluğu %91 · hacim doluluğu %70 · gereken istif yüksekliği 160 cm.</text>
+</svg>

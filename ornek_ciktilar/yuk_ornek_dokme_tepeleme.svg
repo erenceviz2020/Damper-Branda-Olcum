@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 452" width="780" height="452" font-family="Segoe UI, Inter, system-ui, sans-serif" role="img" aria-label="Dökme — brandayı aşan şey doldurma değil, tepeleme">
+  <style>
+    .card { fill:#fff; stroke:#dce4df; }
+    .title { fill:#17241f; font-size:17px; font-weight:600; }
+    .sub { fill:#66766f; font-size:12px; }
+    .cell { fill:#f5f8f6; stroke:#e4ebe7; }
+    .cell.alert { fill:#fff0f0; stroke:#f0cccc; }
+    .cell-label { fill:#66766f; font-size:10.5px; }
+    .cell-value { fill:#17241f; font-size:17px; font-weight:600; }
+    .cell-value.alert { fill:#b3353a; }
+    .pill { fill:#fff0f0; }
+    .pill-text { fill:#b3353a; font-size:11.5px; font-weight:600; }
+    .note { fill:#66766f; font-size:11px; }
+    .diagram-bed { fill:none; stroke:#7d8f88; stroke-width:2; }
+    .diagram-floor { stroke:#7d8f88; stroke-width:3; }
+    .diagram-box { fill:#9ccdb8; stroke:#055b46; stroke-width:1; }
+    .diagram-box.heavy { fill:#f3e2bd; stroke:#9a6410; stroke-dasharray:2 2; }
+    .diagram-tarp { fill:none; stroke:#055b46; stroke-width:2; stroke-dasharray:7 5; }
+    .diagram-tarp.breached { stroke:#b3353a; }
+    .diagram-label { fill:#66766f; font-size:11px; }
+    .diagram-label.warn { fill:#b3353a; font-weight:600; }
+    .bulk-fill { fill:#d9b98a; stroke:#9a6410; stroke-width:1; }
+    .bulk-heap { fill:#e8c99a; stroke:#9a6410; stroke-width:1; }
+    .bulk-heap.over { fill:#f0cdb0; stroke:#b3353a; }
+    .bulk-level { fill:none; stroke:#9a6410; stroke-width:1.5; stroke-dasharray:4 4; }
+  </style>
+<rect class="card" fill="#fff" stroke="#dce4df" x="0.5" y="0.5" width="779" height="451" rx="14"/>
+<text class="title" fill="#17241f" font-size="17" font-weight="600" x="24" y="34">Dökme — brandayı aşan şey doldurma değil, tepeleme</text>
+<text class="sub" fill="#66766f" font-size="12" x="24" y="55">Dorse 760 × 250 × 155 cm · Kum 1,55 t/m³ · 25 ton · tepeleme yükleniyor</text>
+<g transform="translate(108,66)">
+<rect class="bulk-fill" fill="#d9b98a" stroke="#9a6410" stroke-width="1" x="48" y="117.7" width="420" height="88.3"/>
+<path class="bulk-heap over" fill="#f0cdb0" stroke="#b3353a" stroke-width="1" d="M 48 117.7 L 117.1 30.0 L 398.9 30.0 L 468 117.7 Z"/>
+<text class="diagram-label warn" fill="#b3353a" font-size="11" font-weight="600" x="258" y="23" text-anchor="middle">tepeleme +84 cm</text>
+<path class="diagram-bed" fill="none" stroke="#7d8f88" stroke-width="2" d="M 48 44.8 L 48 206 L 468 206 L 468 44.8"/>
+<line class="diagram-floor" stroke="#7d8f88" stroke-width="3" x1="42" y1="206" x2="474" y2="206"/>
+<line class="diagram-tarp breached" fill="none" stroke="#b3353a" stroke-width="2" stroke-dasharray="7 5" x1="40" y1="44.8" x2="474" y2="44.8"/>
+<text class="diagram-label warn" fill="#b3353a" font-size="11" font-weight="600" x="480" y="48.8">branda 155 cm</text>
+<line class="bulk-level" fill="none" stroke="#9a6410" stroke-width="1.5" stroke-dasharray="4 4" x1="40" y1="117.7" x2="474" y2="117.7"/>
+<text class="diagram-label" fill="#66766f" font-size="11" x="480" y="121.7">dolum 85 cm</text>
+<text class="diagram-label" fill="#66766f" font-size="11" x="258" y="228" text-anchor="middle">kasa boyu 760 cm</text>
+</g>
+<rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="24" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="38" y="341">Yüklenen</text>
+<text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="38" y="364">25 ton</text>
+<rect class="cell" fill="#f5f8f6" stroke="#e4ebe7" x="209" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="223" y="341">Düz dolum</text>
+<text class="cell-value" fill="#17241f" font-size="17" font-weight="600" x="223" y="364">85 cm</text>
+<rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="394" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="408" y="341">Tepeleme sırtı</text>
+<text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="408" y="364">+84 cm</text>
+<rect class="cell alert" fill="#fff0f0" stroke="#f0cccc" x="579" y="322" width="177" height="56" rx="9"/>
+<text class="cell-label" fill="#66766f" font-size="10.5" x="593" y="341">Branda aşımı</text>
+<text class="cell-value alert" fill="#b3353a" font-size="17" font-weight="600" x="593" y="364">14,2 cm</text>
+<rect class="pill" fill="#fff0f0" x="24" y="390" width="732" height="24" rx="12"/>
+<text class="pill-text" fill="#b3353a" font-size="11.5" font-weight="600" x="38" y="406">Branda hizası 14,2 cm aşılıyor. Düz doldurulursa sığıyor; aşımın sebebi tepeleme yükleme.</text>
+<text class="note" fill="#66766f" font-size="11" x="24" y="430">Kum 1,55 t/m³ · 16,13 m³ · kasa hizaya kadar 29,45 m³ / 45,65 ton · şev açısı 34° · düz dolumda hizaya 70 cm kalıyor.</text>
+</svg>

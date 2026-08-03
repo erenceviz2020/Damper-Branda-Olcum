@@ -1,0 +1,58 @@
+{
+  "aciklama": "POST /api/plan ornek cikti. Dorse olculeri kamera karesinden olculdu (derinlik tahmin); yuk olculeri kullanici girdisi.",
+  "istek": {
+    "bed": {
+      "length_cm": 760,
+      "width_cm": 250,
+      "depth_cm": 155
+    },
+    "load": {
+      "name": "palet",
+      "length_cm": 120,
+      "width_cm": 80,
+      "height_cm": 40,
+      "quantity": 54
+    }
+  },
+  "cevap": {
+    "ok": true,
+    "durum": "uygun",
+    "kasa": {
+      "uzunluk_cm": 760.0,
+      "genislik_cm": 250.0,
+      "derinlik_cm": 155.0
+    },
+    "yuk": {
+      "ad": "palet",
+      "uzunluk_cm": 120.0,
+      "genislik_cm": 80.0,
+      "yukseklik_cm": 40.0,
+      "istenen_adet": 54,
+      "istiflenebilir": true
+    },
+    "yerlesim": {
+      "secilen_yonelim": "duz",
+      "sutun": 6,
+      "satir": 3,
+      "katman_adet": 18,
+      "max_kat": 3,
+      "birim_boy_cm": 120.0,
+      "birim_en_cm": 80.0
+    },
+    "kapasite_adet": 54,
+    "sigan_adet": 54,
+    "fazlalik_adet": 0,
+    "kullanilan_kat": 3,
+    "dolu_yukseklik_cm": 120.0,
+    "kalan_yukseklik_cm": 35.0,
+    "kalan_adet_kapasitesi": 0,
+    "asildi": false,
+    "asim_cm": 0.0,
+    "asim_baslangic_adet": 55,
+    "gereken_kat": 3,
+    "gereken_yukseklik_cm": 120.0,
+    "taban_doluluk_orani": 0.9095,
+    "hacim_doluluk_orani": 0.7041,
+    "uyarilar": []
+  }
+}
