@@ -31,6 +31,96 @@
             <span class="spinner" aria-hidden="true"></span>
           </button>
         </form>
+
+        <form id="plan-form" class="planner">
+          <h2 class="planner-title">Dorse ölçüleri</h2>
+          <div class="field-row three">
+            <label>Uzunluk<span class="unit">cm</span>
+              <input id="bed-length" type="number" min="1" max="5000" step="1" inputmode="numeric">
+            </label>
+            <label>Genişlik<span class="unit">cm</span>
+              <input id="bed-width" type="number" min="1" max="1000" step="1" inputmode="numeric">
+            </label>
+            <label>Derinlik<span class="unit">cm</span>
+              <input id="bed-depth" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              <span class="badge hidden" id="depth-badge">tahmin</span>
+            </label>
+          </div>
+          <p class="field-hint">
+            Görsel yüklendiğinde ölçümden doldurulur. Derinlik ölçülmez, boya göre tahmin
+            edilir — biliyorsanız düzeltin, hesap doğrudan buna dayanır.
+          </p>
+
+          <h2 class="planner-title">Yüklenecek yük</h2>
+          <div class="load-type" role="radiogroup" aria-label="Yük tipi">
+            <label class="chip">
+              <input type="radio" name="yuk-tipi" value="ayrik" checked>
+              <span>Ayrık birim</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="yuk-tipi" value="dokme">
+              <span>Dökme</span>
+            </label>
+          </div>
+          <p class="field-hint" id="load-type-hint"></p>
+
+          <div id="alan-ayrik">
+            <label class="field-full">Yük adı <span class="optional">(isteğe bağlı)</span>
+              <input id="load-name" type="text" maxlength="120" autocomplete="off">
+            </label>
+            <div class="field-row three">
+              <label>Uzunluk<span class="unit">cm</span>
+                <input id="load-length" type="number" min="1" max="5000" step="1" inputmode="numeric">
+              </label>
+              <label>Genişlik<span class="unit">cm</span>
+                <input id="load-width" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              </label>
+              <label>Yükseklik<span class="unit">cm</span>
+                <input id="load-height" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              </label>
+            </div>
+            <div class="field-row two">
+              <label>Adet
+                <input id="load-quantity" type="number" min="1" max="100000" step="1" inputmode="numeric">
+              </label>
+              <label class="checkbox">
+                <input id="load-stackable" type="checkbox" checked>
+                <span>Üst üste istiflenebilir</span>
+              </label>
+            </div>
+            <label class="field-full">Birim ağırlık <span class="optional">(isteğe bağlı)</span><span class="unit">kg</span>
+              <input id="load-unit-weight" type="number" min="0.1" max="100000" step="0.1" inputmode="decimal">
+            </label>
+          </div>
+
+          <div id="alan-dokme" class="hidden">
+            <label class="field-full">Malzeme
+              <select id="bulk-material"></select>
+            </label>
+            <div class="field-row two">
+              <label>Miktar
+                <input id="bulk-amount" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal">
+              </label>
+              <label>Birim
+                <select id="bulk-unit">
+                  <option value="ton">ton</option>
+                  <option value="m3">m³</option>
+                </select>
+              </label>
+            </div>
+            <label class="checkbox">
+              <input id="bulk-heaped" type="checkbox">
+              <span>Tepeleme yükleniyor</span>
+            </label>
+          </div>
+
+          <label class="field-full">Dorse taşıma kapasitesi <span class="optional">(isteğe bağlı)</span><span class="unit">ton</span>
+            <input id="payload-limit" type="number" min="0.1" max="200" step="0.1" inputmode="decimal">
+          </label>
+
+          <div id="plan-warning" class="message hidden" role="status"></div>
+          <button id="plan-button" type="submit" disabled>Onayla ve hesapla</button>
+        </form>
       </aside>
 
       <section class="result-card">
@@ -79,6 +169,21 @@
           </div>
           <p class="dimensions-note" id="dimensions-note"></p>
         </div>
+        <section id="plan-result" class="plan-result hidden" aria-live="polite">
+          <div class="plan-heading">
+            <h2>Yerleşim özeti</h2>
+            <span id="plan-status-badge" class="plan-badge">—</span>
+          </div>
+          <div id="plan-diagram" class="plan-diagram"></div>
+          <div class="plan-grid">
+            <div><span id="plan-fit-label">Sığan adet</span><strong id="plan-fit">—</strong></div>
+            <div><span id="plan-capacity-label">Toplam kapasite</span><strong id="plan-capacity">—</strong></div>
+            <div><span id="plan-excess-label">Fazlalık</span><strong id="plan-excess">—</strong></div>
+            <div><span id="plan-remaining-label">Kalan yükseklik</span><strong id="plan-remaining">—</strong></div>
+          </div>
+          <p class="plan-note" id="plan-note"></p>
+        </section>
+
         <div id="metrics" class="metrics hidden">
           <div><span>Model güveni</span><strong id="metric-confidence">—</strong></div>
           <div><span>Branda örtme oranı</span><strong id="metric-coverage">—</strong></div>
